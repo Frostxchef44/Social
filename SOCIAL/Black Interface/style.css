@@ -1,0 +1,63 @@
+/* Applique à tous les éléments de la page */
+* {
+    box-sizing: border-box; /* Inclut padding et bordure dans les dimensions de l'élément (largeur/hauteur) */
+    padding: 0; /* Supprime le padding par défaut */
+    margin: 0; /* Supprime les marges par défaut */
+    font-size: 11px; /* Définit une taille de police de base pour tous les éléments */
+}
+
+/* Corps de la page */
+body {
+    height: 100vh; /* Prend toute la hauteur visible de l'écran */
+    display: flex; /* Utilise Flexbox pour centrer le contenu */
+    align-items: center; /* Centre verticalement le contenu */
+    justify-content: center; /* Centre horizontalement le contenu */
+    font-family: sans-serif; /* Utilise une police sans empattement */
+    color: #fff; /* Texte en blanc */
+    text-shadow: 0 1px 2px #000; /* Légère ombre noire pour améliorer la lisibilité sur fond foncé */
+    background-color: #333; /* Fond gris foncé */
+}
+
+/* Formulaire principal */
+form {
+    box-shadow: 0 0 10px #000; /* Ajoute une ombre autour du formulaire */
+    padding: 30px 20px 35px 20px; /* Espace intérieur du formulaire */
+    border-radius: 10px; /* Coins arrondis */
+    display: flex; /* Flexbox pour organiser les éléments enfants */
+    flex-direction: column; /* Dispose les éléments en colonne */
+    gap: 2rem; /* Espace entre les champs du formulaire */
+}
+
+/* Champs de saisie */
+input {
+    padding: 0.5em 1em; /* Espace intérieur autour du texte dans l’input */
+    border: 0; /* Supprime la bordure par défaut */
+    background-color: transparent; /* Fond transparent */
+    color: #fff; /* Texte en blanc */
+    font-size: 1.2em; /* Taille de texte plus grande que le reste */
+    width: 220px; /* Largeur fixe pour les champs */
+}
+
+/* Focus sur les champs de saisie */
+input:focus {
+    outline: 0; /* Supprime le contour par défaut (souvent bleu) lors du focus */
+}
+
+/* Boîte englobante des inputs, utile pour grouper visuellement */
+fieldset {
+    padding: 0; /* Supprime l’espace intérieur */
+    border: 2px solid #fff; /* Bordure blanche */
+    border-radius: 4px; /* Coins légèrement arrondis */
+}
+
+/* Bordure du fieldset devient rouge foncé quand un champ à l’intérieur est focus */
+fieldset:focus-within {
+    border-color: #b02727; /* Changement de couleur de la bordure */
+}
+
+/* Titre du fieldset */
+legend {
+    margin-left: 0.75em; /* Décale légèrement vers la droite */
+    padding-inline: 0.5em; /* Espace horizontal autour du texte */
+    font-size: 1.25em; /* Taille de police plus grande pour le titre */
+}

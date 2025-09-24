@@ -1,0 +1,54 @@
+/* === Style général du corps de la page === */
+body {
+    display: flex;                                  /* Active Flexbox pour centrer facilement le contenu */
+    justify-content: center;                        /* Centre horizontalement les enfants (ici le formulaire) */
+    align-items: center;                            /* Centre verticalement les enfants */
+    height: 100vh;                                  /* Hauteur = toute la fenêtre visible */
+    
+    background-image: url(art.jpg);                 /* Image de fond appliquée (ici art.jpg) */
+    background-size: cover;                         /* L’image couvre toute la surface sans répétition */
+    background-position: center;                    /* Centre l’image de fond */
+    
+    /* Effet "verre dépoli" et amélioration de l’image d’arrière-plan */
+    backdrop-filter: blur(2px) saturate(150%) contrast(80%) brightness(120%);
+    
+    font-family: "Poppin", sans-serif;              /* Police de caractères utilisée pour tout le texte */
+}
+
+/* === Formulaire principal === */
+form {
+    display: flex;                                  /* Mise en page flexible */
+    flex-direction: column;                         /* Les éléments s’empilent verticalement */
+    
+    background: rgba(57, 57, 57, 0.519);            /* Fond semi-transparent (gris foncé) */
+    backdrop-filter: blur(7px);                     /* Effet flou interne pour un effet glassmorphism */
+    
+    padding: 40px;                                  /* Espacement intérieur */
+    width: 320px;                                   /* Largeur fixe du formulaire */
+    border-radius: 10px;                            /* Coins arrondis */
+    color: #fff;                                    /* Texte en blanc */
+    
+    border: 1px solid rgba(213, 212, 212, 0.558);   /* Bordure fine semi-transparente */
+}
+
+/* === Titre du formulaire === */
+form h1 {
+    text-align: center;                             /* Centre le titre */
+    color: #fff;                                    /* Texte blanc */
+    margin-bottom: 20px;                            /* Espacement sous le titre */
+}
+
+/* === Liens dans le formulaire (ex: "Mot de passe oublié ?") === */
+form a {
+    color: #3498db;                                 /* Bleu (contraste avec le fond) */
+    text-decoration: none;                          /* Supprime le soulignement par défaut */
+    font-size: 14px;                                /* Texte plus petit */
+}
+
+/* === Groupes de champs (ex: label + input alignés) === */
+.form-group {
+    display: flex;                                  /* Label et input sur la même ligne */
+    align-items: center;                            /* Alignement vertical centré */
+}
+
+/* === Label des champs === */

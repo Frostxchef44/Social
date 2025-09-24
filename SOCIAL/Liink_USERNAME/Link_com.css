@@ -1,0 +1,143 @@
+/* === Conteneur principal regroupant l'input et le bouton/icône === */
+.input_container {
+    position: relative; /* Permet le positionnement absolu d’éléments enfants (ex: .shadow_input, ::before) */
+    background: #f0f0f0; /* Couleur de fond gris clair */
+    padding: 20px; /* Espace intérieur autour du contenu */
+    display: flex; /* Disposition flexible (horizontalement par défaut) */
+    justify-content: flex-start; /* Aligne les éléments au début de l’axe principal (gauche) */
+    align-items: center; /* Centre verticalement les enfants */
+    gap: 15px; /* Espace entre l’input et le bouton/icône */
+    border: 4px solid #000; /* Bordure noire épaisse */
+    max-width: 350px; /* Limite la largeur du conteneur */
+    
+    /* Animation fluide lors des transformations */
+    transition: all 400ms cubic-bezier(0.23, 1, 0.32, 1);
+    
+    /* Préserve la profondeur lors des transformations 3D */
+    transform-style: preserve-3d;
+
+    /* Inclinaison 3D du conteneur : effet de perspective */
+    transform: rotateX(10deg) rotateY(-10deg);
+
+    /* Définition de la perspective pour les enfants */
+    perspective: 1000px;
+
+    /* Ombre portée simulant un effet de relief */
+    box-shadow: 10px 10px 0 #000;
+}
+
+/* === Effet de survol du conteneur principal === */
+.input_container:hover {
+    /* Réduction de l’inclinaison + zoom léger */
+    transform: rotateX(5deg) rotateY(1deg) scale(1.05);
+
+    /* Ombres plus marquées avec deux couches pour effet cartoon ou "stylisé" */
+    box-shadow: 
+        25px 25px 0 -5px #e9b50b, /* Ombre colorée légèrement décalée (effet "halo") */
+        25px 25px 0 0 #000;       /* Ombre noire solide */
+}
+
+/* === Ombre de fond projetée sous le conteneur pour l'effet de profondeur === */
+.shadow_input {
+    content: ""; /* Pseudo-élément décoratif, vide mais stylé */
+    position: absolute; /* Se place relativement au .input_container */
+    width: 100%; /* Prend toute la largeur du conteneur */
+    height: 100%; /* Prend toute la hauteur du conteneur */
+    left: 0;
+    bottom: 0;
+    z-index: -1; /* Se place derrière le contenu visible */
+    transform: translateZ(-50px); /* Placé plus loin en arrière dans l’espace 3D */
+    
+    /* Dégradé coloré très léger pour un effet de "glow" subtil */
+    background: linear-gradient(45deg, rgba(255, 187, 187, 0.4) 0%, rgba(255, 187, 187, 0.1) 100%);
+}
+
+/* === Bouton ou icône situé à gauche de l’input (ex : logo ou action) === */
+.input_bottom_shadow {
+    cursor: pointer; /* Change le curseur pour indiquer une interaction possible */
+    border: 3px solid #000; /* Bordure noire pour bien démarquer */
+    background: #e9b50b; /* Jaune-orangé : couleur vive pour attirer l'œil */
+    
+    /* Animation fluide au survol ou au clic */
+    transition: all 400ms cubic-bezier(0.23, 1, 0.32, 1);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Centre l’icône à l’intérieur */
+
+    padding: 10px; /* Espace intérieur autour de l’icône */
+    
+    transform: translateZ(20px); /* Léger effet 3D pour qu’il "ressorte" visuellement */
+    position: relative;
+    z-index: 3; /* Placé devant certains éléments */
+    
+    font-weight: bold;
+    text-transform: uppercase; /* Majuscules forcées pour le texte éventuel */
+}
+
+/* === Effet de survol sur l'icône ou le bouton === */
+.input_bottom_shadow:hover {
+    background: #e9b50b; /* Couleur identique, ici pour compatibilité avec animation */
+    transform: translateZ(10px) translateX(-5px) translateY(-5px); /* Légère translation 3D + décalage */
+    box-shadow: 5px 5px 0 0 #000; /* Ombre nette pour accentuer l'effet de relief */
+}
+
+/* === Icône SVG à l'intérieur du bouton (ex : une silhouette d’utilisateur) === */
+.input_bottom_shadow svg {
+    fill: #000; /* Couleur de remplissage de l’icône */
+    width: 25px;
+    height: 25px; /* Taille standard pour icône SVG */
+}
+
+/* === Champ de texte de recherche ou saisie (input principal) === */
+.input_search {
+    width: 100%; /* Prend toute la largeur restante disponible */
+    outline: none; /* Supprime le contour bleu par défaut lors du focus */
+    border: 3px solid #000; /* Bordure noire pour cohérence graphique */
+    padding: 15px;
+    font-size: 10px; /* Taille de texte réduite pour un style compact */
+    background: #fff; /* Fond blanc pour contraste élevé */
+    color: #000; /* Texte noir classique */
+    
+    transform: translateZ(10px); /* Effet 3D léger pour le champ */
+    transition: all 400ms cubic-bezier(0.23, 1, 0.32, 1); /* Animation douce */
+    
+    position: relative;
+    z-index: 3;
+    
+    font-family: "Roboto", Arial, Sans-Serif; /* Police moderne et lisible */
+    letter-spacing: -0.5px; /* Légère compression du texte pour compacité */
+}
+
+/* === Style du texte affiché en tant que placeholder dans l’input === */
+.input_search::placeholder {
+    color: #666; /* Gris foncé, assez visible mais moins dominant que le texte saisi */
+    font-weight: bold;
+    text-transform: uppercase; /* Tout en majuscules pour style net et professionnel */
+}
+
+/* === Effets lors du survol ou de la sélection (focus) du champ input === */
+.input_search:hover,
+.input_search:focus {
+    background: #f0f0f0; /* Fond gris clair pour indiquer l'interaction */
+    transform: translateZ(20px) translateX(-5px) translateY(-5px); /* Le champ "saute" légèrement vers l'utilisateur */
+    box-shadow: 5px 5px 0 0 #000; /* Ombre nette pour effet 3D renforcé */
+}
+
+/* === Étiquette flottante placée au-dessus du champ input === */
+.input_container::before {
+    content: "USERNAME"; /* Texte de l’étiquette affiché par défaut */
+    position: absolute;
+    top: -15px;
+    left: 20px;
+
+    background: #e9b50b; /* Couleur vive, cohérente avec le bouton/icône */
+    color: #000;
+    font-weight: bold;
+    padding: 5px 10px; /* Espace autour du texte pour lisibilité */
+
+    font-size: 14px;
+    transform: translateZ(50px); /* Positionné tout en haut en profondeur 3D */
+    z-index: 4; /* Placé devant tous les autres éléments */
+    border: 2px solid #000; /* Bordure noire pour bien démarquer l’étiquette */
+}

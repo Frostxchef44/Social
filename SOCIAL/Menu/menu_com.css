@@ -1,0 +1,139 @@
+/* Import de la police "Roboto" depuis Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+/* ----- Variables globales et configuration de base ----- */
+:root {
+    text-align: center;             /* Centre tout texte par défaut */
+    display: flex;                  /* Utilise flexbox directement sur le root (ici body/html) */
+    justify-content: center;        /* Centre horizontalement */
+    align-items: center;            /* Centre verticalement */
+    min-height: 100vh;              /* Assure que le contenu prend toute la hauteur de l’écran */
+    background-color: gold;         /* Fond de la page en or */
+    font-family: roboto;            /* Police par défaut */
+}
+
+/* ----- Conteneur principal de la barre de navigation ----- */
+.navigation {
+    /* position: absolute; */       /* Commenté, mais pourrait être utile si tu veux fixer le menu */
+    width: 430px;                   /* Largeur de la barre */
+    height: 70px;                   /* Hauteur de la barre */
+    background-color: black;        /* Fond noir pour le contraste */
+    border-radius: 10px;            /* Coins arrondis */
+    box-shadow: 15px 20px 15px rgba(0, 0, 0, 0.3); /* Ombre douce pour effet relief */
+}
+
+/* ----- Liste non ordonnée qui contient les éléments du menu ----- */
+.navigation ul {
+    display: flex;                  /* Affiche les <li> en ligne (horizontal) */
+    width: 350px;                   /* Largeur interne (moins que le parent) */
+}
+
+/* ----- Chaque élément du menu ----- */
+.navigation ul li {
+    position: relative;             /* Nécessaire pour positionner les enfants (icônes, texte) */
+    list-style: none;               /* Supprime les puces des listes */
+    width: 70px;                    /* Taille carrée pour uniformité */
+    height: 70px;
+    z-index: 1;                     /* Permet de gérer la superposition (par rapport à l’indicator) */
+}
+
+/* ----- Lien cliquable de chaque item ----- */
+.navigation ul li a {
+    position: relative;             /* Utile pour les éléments internes positionnés */
+    display: flex;                  /* Flexbox pour aligner le contenu */
+    justify-content: center;        /* Centre horizontalement */
+    align-items: center;            /* Centre verticalement */
+    flex-direction: column;         /* Aligne icône et texte en colonne */
+    width: 100%;                    /* Le lien prend toute la zone du li */
+    text-align: center;
+    font-weight: 500;               /* Poids de texte moyen */
+}
+
+/* ----- Icône (ex : fontawesome, svg, etc.) ----- */
+.navigation ul li a.icon {
+    position: relative;
+    display: block;                 /* Icône prend toute la ligne */
+    line-height: 75px;              /* Centre verticalement l’icône */
+    font-size: 1.5em;               /* Taille plus grande */
+    text-align: center;
+    transition: 0.5s;               /* Animation fluide pour hover/active */
+    color: #fff;                    /* Icône en blanc */
+}
+
+/* ⚠️ Petite erreur ici :
+   Ce n’est pas "transition: translateY", mais "transform: translateY" */
+.navigation ul li.active a .icon {
+    transform: translateY(-32px);   /* Fait remonter l’icône quand l’item est actif */
+}
+
+/* ----- Texte sous l’icône (invisible par défaut) ----- */
+.navigation ul li a .text {
+    position: absolute;             /* Positionné relativement à son parent */
+    color: #fff;
+    font-weight: 400;
+    font-size: 0.75em;              /* Texte petit */
+    letter-spacing: 0.05rem;        /* Espacement des lettres */
+    transition: 0.5s;               /* Transition fluide pour apparaitre/disparaitre */
+    opacity: 0;                     /* Caché au départ */
+    transform: translateY(20px);    /* Positionné plus bas, pour effet de glissement */
+}
+
+/* ----- Texte visible quand actif ----- */
+.navigation ul li.active a .text {
+    opacity: 1;                     /* Texte devient visible */
+    transform: translateY(10px);    /* Remonte un peu */
+}
+
+/* ----- Indicateur circulaire rouge qui se déplace sous l’item actif ----- */
+.indicator {
+    position: absolute;
+    top: -50%;                      /* Placé à moitié au-dessus du menu */
+    width: 60px;
+    height: 60px;
+    background-color: red;          /* Cercle rouge */
+    border-radius: 50%;             /* Rond parfait */
+    border: 6px solid #ffc851;      /* Bordure dorée */
+    transition: 0.5s;               /* Déplacement fluide */
+}
+
+/* Effets décoratifs de l’indicateur (les 2 "queues" dorées à gauche et à droite) */
+.indicator::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -22px;                    /* Positionné à gauche du cercle */
+    width: 20px;
+    height: 20px;
+    background-color: transparent;
+    border-bottom-right-radius: 30px;
+    box-shadow: 1px -10px 0 0 #ffc851; /* Ombre qui crée une sorte de prolongement doré */
+}
+
+.indicator::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -22px;                   /* Positionné à droite du cercle */
+    width: 20px;
+    height: 20px;
+    background: transparent;
+    border-top-left-radius: 30px;
+    box-shadow: -1px -10px 0 0 #ffc851; /* Même effet mais de l’autre côté */
+}
+
+/* ----- Mouvement horizontal de l’indicateur en fonction de l’item actif ----- */
+.navigation ul li:nth-child(1).active ~ .indicator {
+    transform: translateX(calc(70px * 0));  /* 1er item = pas de déplacement */
+}
+.navigation ul li:nth-child(2).active ~ .indicator {
+    transform: translateX(calc(70px * 2));  /* 2e item = se déplace de 140px */
+}
+.navigation ul li:nth-child(3).active ~ .indicator {
+    transform: translateX(calc(70px * 3));  /* 3e item = se déplace de 210px */
+}
+.navigation ul li:nth-child(4).active ~ .indicator {
+    transform: translateX(calc(70px * 4));  /* 4e item = se déplace de 280px */
+}
+.navigation ul li:nth-child(5).active ~ .indicator {
+    transform: translateX(calc(70px * 5));  /* 5e item = se déplace de 350px */
+}

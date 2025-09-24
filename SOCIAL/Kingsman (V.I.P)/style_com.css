@@ -1,0 +1,87 @@
+/* Déclaration d'une propriété personnalisée CSS pour les effets d'animation */
+@property --gh {
+  syntax: "<percentage>";     /* Valeur attendue : un pourcentage */
+  initial-value: 0%;          /* Valeur initiale (corrigé de 0px en 0%) pour être cohérente */
+  inherits: false;
+}
+
+/* Définition de la bordure arrondie globale */
+:root {
+  --brad: 0.4rem;
+}
+
+/* Style global du body */
+body {
+  height: 100vh;
+  margin: 0;
+  background-color: #0e0e0e;
+  color: #fff;
+  font-family: monospace;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  place-items: center;
+  gap: 1rem;
+}
+
+/* Style de la carte principale */
+.card {
+  position: relative;
+  width: 200px;
+  padding: 1rem 2rem;
+  border-radius: var(--brad);
+  background: #222; /* color-mix supprimé car non pris en charge universellement */
+  overflow: hidden;
+}
+
+/* Effet de fond dynamique avec animation "wobble" */
+.card_backdrop {
+  /* Dégradé calculé à partir d'une variable --bg */
+  --grad: hsl(210, 20%, 50%); /* Correction d'une syntaxe expérimentale (remplacé hsl(from...)) */
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(150% var(--gh) at 25% 100%, var(--grad), transparent),
+    radial-gradient(150% calc(300% - var(--gh) + 25%) at 75% 100%, var(--grad), transparent);
+  animation: wobble 3s infinite alternate;
+  transition: --gh 1s ease;
+}
+
+/* Flou + ombrage intérieur */
+.card_backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0.1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--brad);
+  backdrop-filter: blur(100px) contrast(10);
+}
+
+/* Texture de points subtils en arrière-plan */
+.card_backdrop::after {
+  --p: 0.12rem;
+  --p2: calc(var(--p) * 2); /* Corrigé (tu avais mis --p2x au lieu de --p2) */
+  content: "";
+  position: absolute;
+  inset: 0.15em;
+  background-image: radial-gradient(circle at center, #000 50%, #fff 1px);
+  background-size: var(--p2) var(--p2);
+  border-radius: var(--brad);
+  mix-blend-mode: color-burn;
+}
+
+/* Contenu textuel de la carte */
+.card_content {
+  position: relative;
+  text-wrap: balance;
+}
+
+/* Animation de l’effet de fond qui donne du mouvement */
+@keyframes wobble {
+  from {
+    --gh: 25%;
+  }
+  to {
+    --gh: 300%;
+  }
+}

@@ -1,0 +1,156 @@
+/* Importation éventuelle de polices (à compléter si nécessaire) */
+@import url();
+@import url();
+
+/* Style global du corps de la page */
+body {
+    height: 100vh; /* Hauteur totale de la fenêtre */
+    display: flex; /* Active Flexbox pour alignement */
+    /* justify-content: center; */ /* Centrage horizontal désactivé ici */
+    align-items: center; /* Centrage vertical */
+    margin: 0; /* Suppression des marges par défaut */
+    background: #ccc; /* Couleur de fond grise */
+}
+
+/* Style de la liste des éléments (les icônes) */
+ul {
+    font-family: "Roboto Condensed", sans-serif; /* Police moderne */
+    display: flex; /* Affichage en ligne des éléments */
+}
+
+/* Style des items de la liste */
+li {
+    list-style: none; /* Retire les puces */
+    margin: 0 5%; /* Espacement horizontal entre les icônes */
+}
+
+/* Style des icônes FontAwesome */
+.fa-brands {
+    color: #262626; /* Couleur sombre */
+    font-size: 40px; /* Taille de l’icône */
+    line-height: 80px; /* Hauteur alignée avec le bouton */
+    transition: .5s; /* Animation douce */
+    padding-right: 14px; /* Espace après l’icône */
+}
+
+/* Style des liens principaux contenant icône + texte */
+a {
+    width: 210px;
+    height: 80px;
+    background: #fff; /* Fond blanc par défaut */
+    text-decoration: none; /* Pas de soulignement */
+    display: block;
+    text-align: left;
+    padding-left: 20px; /* Décalage du texte vers la droite */
+    transform: rotate(-30deg) skew(25deg) translate(0, 0); /* Effet 3D */
+    box-shadow: -20px 20px 10px #00000080; /* Ombre portée */
+}
+
+/* Style du texte à l’intérieur du lien */
+a span {
+    color: #262626;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    top: 30px;
+    letter-spacing: 4px; /* Espacement entre lettres */
+    transition: .5s; /* Animation fluide */
+}
+
+/* Bord gauche du lien (effet 3D) */
+a::before {
+    content: "";
+    position: absolute;
+    height: 100px;
+    width: 20px;
+    background: #b1b1b1;
+    top: 10px;
+    left: -20px;
+    transform: rotate(0deg) skewY(-45deg); /* Inclinaison verticale */
+}
+
+/* Bord bas du lien (effet 3D) */
+a::after {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 100px;
+    background: #b1b1b1;
+    bottom: -20px;
+    left: -10px;
+    transform: rotate(0deg) skewX(-45deg); /* Inclinaison horizontale */
+}
+
+/* Animation du lien au survol */
+a:hover {
+    transform: rotate(-30deg) skew(25deg) translate(20px, -15px); /* Effet déplacement */
+    box-shadow: -50px 50px 50px #00000080; /* Ombre renforcée */
+}
+
+/* Couleur blanche du texte et icône au survol */
+li:hover .fa-brands,
+li:hover span {
+    color: #fff;
+}
+
+/* Couleurs spécifiques au survol de chaque icône */
+
+/* Facebook */
+li:hover:nth-child(1) {
+    & a {
+        background: #3b5998;
+
+        &::before {
+            background: #365492;
+        }
+
+        &::after {
+            background: #4a69ad;
+        }
+    }
+}
+
+/* Twitter */
+li:hover:nth-child(2) {
+    & a {
+        background: #00aced;
+
+        &::before {
+            background: #097aa5;
+        }
+
+        &::after {
+            background: #53b9e0;
+        }
+    }
+}
+
+/* Google+ */
+li:hover:nth-child(3) {
+    & a {
+        background: #dd4b39;
+
+        &::before {
+            background: #b33a2b;
+        }
+
+        &::after {
+            background: #b33a2b;
+        }
+    }
+}
+
+/* Instagram */
+li:hover:nth-child(4) {
+    & a {
+        background: #e4405f;
+
+        &::before {
+            background: #d81c3f;
+        }
+
+        &::after {
+            background: #e46880;
+        }
+    }
+}
